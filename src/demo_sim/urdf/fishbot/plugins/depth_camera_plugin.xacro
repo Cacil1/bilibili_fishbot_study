@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="depth_camera_plugin">
+        <gazebo reference="camera_link">
+            <!-- Ignition 中深度相机类型为 depth_camera，不是 depth -->
+            <sensor name="camera_sensor" type="depth_camera">
+                <topic>camera</topic>
+                <ignition_frame_id>camera_optical_link</ignition_frame_id>
+                <always_on>true</always_on>
+                <update_rate>10</update_rate>
+
+                <camera name="camera">
+                    <horizontal_fov>1.5009831567</horizontal_fov>
+                    <image>
+                        <width>800</width>
+                        <height>600</height>
+                        <format>R8G8B8</format>
+                    </image>
+                    <clip>
+                        <near>0.1</near>
+                        <far>100</far>
+                    </clip>
+                    <distortion>
+                        <k1>0.0</k1>
+                        <k2>0.0</k2>
+                        <k3>0.0</k3>
+                        <p1>0.0</p1>
+                        <p2>0.0</p2>
+                        <center>0.5 0.5</center>
+                    </distortion>
+                </camera>
+            </sensor>
+        </gazebo>
+    </xacro:macro>
+</robot>

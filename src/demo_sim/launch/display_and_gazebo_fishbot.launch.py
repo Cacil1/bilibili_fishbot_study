@@ -39,7 +39,11 @@ def generate_launch_description():
     robot_state_publisher_node = launch_ros.actions.Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{'robot_description': robot_description}]
+        parameters=[{
+            'robot_description': robot_description,
+            'use_sim_time': True,
+        }],
+        output='screen',
     )
 
     # 关节状态发布节点
@@ -60,7 +64,9 @@ def generate_launch_description():
     rviz_node = launch_ros.actions.Node(
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', default_rviz_config_path]
+        arguments=['-d', default_rviz_config_path],
+        parameters=[{'use_sim_time': True}],
+        output='screen',
     )
 
     # Ignition Gazebo
@@ -87,6 +93,12 @@ def generate_launch_description():
             '/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist',
             '/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
             '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
+            # 传感器（与 lidar/imu/depth_camera 插件里的 <topic> 对应）
+            '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
+            '/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU',
+            '/camera@sensor_msgs/msg/Image[ignition.msgs.Image',
+            '/camera/depth_image@sensor_msgs/msg/Image[ignition.msgs.Image',
+            '/camera/points@sensor_msgs/msg/PointCloud2[ignition.msgs.PointCloudPacked',
         ],
         parameters=[{'use_sim_time': True}],
         output='screen',
@@ -112,7 +124,7 @@ def generate_launch_description():
 
     # 延迟 spawn：Gazebo 进程启动需要 1~2 秒，
     # 立刻 spawn 会出现 "Entity creation failed" 或等待超时
-    spawn_delayed = TimerAction(period=3.0, actions=[spawn_robot])
+    spawn_delayed = TimerAction(period=5.0, actions=[spawn_robot])
 
     return launch.LaunchDescription([
         action_declare_arg_mode_path,
