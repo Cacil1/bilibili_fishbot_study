@@ -58,6 +58,7 @@ def generate_launch_description():
     joint_state_publisher_node = launch_ros.actions.Node(
         package='joint_state_publisher',
         executable='joint_state_publisher',
+        parameters=[{'use_sim_time': True}],
     )
 
     # RViz 节点
@@ -96,7 +97,7 @@ def generate_launch_description():
             # 传感器（与 lidar/imu/depth_camera 插件里的 <topic> 对应）
             '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
             '/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU',
-            '/camera@sensor_msgs/msg/Image[ignition.msgs.Image',
+            '/camera/image@sensor_msgs/msg/Image[ignition.msgs.Image',
             '/camera/depth_image@sensor_msgs/msg/Image[ignition.msgs.Image',
             '/camera/points@sensor_msgs/msg/PointCloud2[ignition.msgs.PointCloudPacked',
         ],
@@ -118,7 +119,7 @@ def generate_launch_description():
         arguments=[
             '-topic', 'robot_description',
             '-name', 'fishbot',
-            '-x', '0', '-y', '0', '-z', '0.1',   # 抬高 0.1 避免初始穿透地面
+            '-x', '0', '-y', '0', '-z', '0.02',   # 抬高 0.1 避免初始穿透地面
         ],
     )
 
