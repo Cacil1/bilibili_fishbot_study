@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-   <xacro:include filename="$(find demo_sim)/urdf/fishbot/common_inertia.xacro" />
+   <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/common_inertia.xacro" />
     <xacro:macro name="caster_xacro" params="caster_name xyz">
         <link name="${caster_name}_caster_link">
             <visual>
