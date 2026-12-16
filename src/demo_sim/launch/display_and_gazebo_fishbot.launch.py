@@ -46,21 +46,6 @@ def generate_launch_description():
         output='screen',
     )
 
-    # 关节状态发布节点
-    # 作用：发布/joint_states（关节角度数值，不是TF），供robot_state_publisher计算TF
-
-    # 为什么没有参数，也不需要直接加载urdf原文？
-    # 启动后订阅/robot_description话题
-    # robot_state_publisher 会把 URDF 原文发到这个话题上
-    # joint_state_publisher 收到后，解析出有哪些非 fixed 关节，据此发布它们的默认状态
-    # 它默认是一个“静态姿态发布器”，发布一个合理的初始姿态（零位或限位中点）。
-    # 同时也是一个“数据合并器”，可以通过 source_list 整合外部数据，优先展示外部指令，并为未覆盖的关节保留默认值
-    joint_state_publisher_node = launch_ros.actions.Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
-        parameters=[{'use_sim_time': True}],
-    )
-
     # RViz 节点
     rviz_node = launch_ros.actions.Node(
         package='rviz2',
@@ -94,7 +79,7 @@ def generate_launch_description():
             '/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist',
             '/odom@nav_msgs/msg/Odometry[ignition.msgs.Odometry',
             '/tf@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V',
-            # 传感器（与 lidar/imu/depth_camera 插件里的 <topic> 对应）
+            '/joint_states@sensor_msgs/msg/JointState[ignition.msgs.Model',
             '/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan',
             '/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU',
             '/camera/image@sensor_msgs/msg/Image[ignition.msgs.Image',
@@ -129,7 +114,6 @@ def generate_launch_description():
 
     return launch.LaunchDescription([
         action_declare_arg_mode_path,
-        joint_state_publisher_node,
         robot_state_publisher_node,
         rviz_node,
         gazebo,

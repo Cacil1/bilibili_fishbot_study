@@ -27,5 +27,16 @@
                 <odom_publish_frequency>30</odom_publish_frequency>
             </plugin>
         </gazebo>
+
+        <gazebo>
+            <plugin filename="ignition-gazebo-joint-state-publisher-system"
+                    name="ignition::gazebo::systems::JointStatePublisher">
+                <!-- 输出到 GZ 话题 /joint_states，再由 bridge 桥到 ROS -->
+                <topic>/joint_states</topic>
+                <!-- 显式列出要发布的关节；不写则发布所有关节 -->
+                <joint_name>left_wheel_joint</joint_name>
+                <joint_name>right_wheel_joint</joint_name>
+            </plugin>
+        </gazebo>
     </xacro:macro>
 </robot>
