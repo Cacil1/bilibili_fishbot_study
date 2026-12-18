@@ -2,14 +2,17 @@ controller_manager:
   ros__parameters:
     update_rate: 100
 
+    # 从硬件接口读 position/velocity，发布 /joint_states
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
+    # 订阅 /cmd_vel，差速运动学解算，写左右轮 velocity 命令接口，并发布 /odom + TF
     diff_drive_controller:
       type: diff_drive_controller/DiffDriveController
 
 diff_drive_controller:
   ros__parameters:
+    # 告诉控制器左右轮对应URDF里哪两个关节，需要和fishbot.ros2_control.xacro中的一致
     left_wheel_names:  ["left_wheel_joint"]
     right_wheel_names: ["right_wheel_joint"]
 
@@ -21,10 +24,10 @@ diff_drive_controller:
     right_wheel_radius_multiplier: 1.0
 
     publish_rate: 50.0
-    odom_frame_id:  odom
-    base_frame_id:  base_footprint
-    pose_covariance_diagonal:  [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
-    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    odom_frame_id:  odom    # 里程计坐标系名称
+    base_frame_id:  base_footprint  # 机器人基坐标系
+    pose_covariance_diagonal:  [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]    # 位姿协方差对角元素
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]    # 速度协方差对角元素
 
     open_loop: false
     enable_odom_tf: true

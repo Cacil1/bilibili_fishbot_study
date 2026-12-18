@@ -12,7 +12,7 @@ def generate_launch_description():
     pkg_share = get_package_share_directory('demo_sim')
 
     # 获取urdf文件的路径
-    default_model_path = pkg_share + '/urdf/fishbot/fishbot.urdf.xacro'
+    default_model_path = os.path.join(pkg_share, 'urdf', 'fishbot', 'fishbot_diff_drive.urdf.xacro')
 
     # 获取rviz配置路径（手动在rviz中点击保存可生成）
     default_rviz_config_path = pkg_share + '/config/display_fishbot_model.rviz'
