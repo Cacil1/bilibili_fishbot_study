@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <!-- 主要描述的是质量和惯性张量的标签 -->
+    <!-- 惯性张量使用一个3x3矩阵来表述，但是矩阵沿着对角线是对称的，所以只需要描述6个参数即可，分别是 ixx、iyy、izz、ixy、ixz、iyz -->
+    <!-- 对于复杂的零件，惯性张量可以通过 CAD 软件计算得到 -->
+
+    <!-- 均质长方体，参数分别为质量，长方体沿着x、y、z轴的尺寸 -->
     <xacro:macro name="box_inertia" params="m w h d">
         <inertial>
             <mass value="${m}" />
@@ -7,6 +13,7 @@
         </inertial>
     </xacro:macro>
 
+    <!-- 均质圆柱体，参数分别为质量，半径，高度 -->
     <xacro:macro name="cylinder_inertia" params="m r h">
         <inertial>
             <mass value="${m}" />
@@ -14,6 +21,7 @@
         </inertial>
     </xacro:macro>
 
+    <!-- 均质球体，参数分别为质量，半径 -->
     <xacro:macro name="sphere_inertia" params="m r">
         <inertial>
             <mass value="${m}" />

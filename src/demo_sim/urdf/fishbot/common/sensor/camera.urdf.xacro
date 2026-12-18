@@ -2,7 +2,12 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/common_inertia.xacro" />
     <xacro:macro name="camera_xacro" params="xyz">
-        <!-- ============相机模块================ -->
+
+        <!-- 相机模块，有两个link构成，一个link代表相机硬件，还有一个代表相机的光学坐标系 -->
+        <!-- 光学坐标系的定义与其他link不同，z 轴沿光轴向前，x 向右，y 向下。 -->
+        <!-- ROS 的 sensor_msgs/Image、CameraInfo 以及 OpenCV 等视觉库默认使用光学坐标系约定 -->
+
+        <!-- 相机本体 -->
         <link name="camera_link">
             <visual>
                 <origin xyz="0 0 0.0" rpy="0 0 0" />
@@ -24,7 +29,10 @@
             </collision>
             <xacro:box_inertia m="0.01" w="0.02" h="0.10" d="0.02" />
         </link>
+
+        <!-- 相机光学坐标系 -->
         <link name="camera_optical_link"></link>
+
         <joint name="camera_optical_joint" type="fixed">
             <parent link="camera_link" />
             <child link="camera_optical_link" />

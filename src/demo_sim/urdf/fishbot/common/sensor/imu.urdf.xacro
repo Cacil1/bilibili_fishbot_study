@@ -2,6 +2,9 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/common_inertia.xacro" />
     <xacro:macro name="imu_xacro" params="xyz">
+
+        <!-- IMU传感器的link和joint，link是一个小方块，joint是固定关节，连接到base_link上 -->
+        
         <link name="imu_link">
             <visual>
                 <origin xyz="0 0 00" rpy="0 0 0" />

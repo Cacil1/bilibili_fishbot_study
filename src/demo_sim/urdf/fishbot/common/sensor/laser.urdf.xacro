@@ -2,6 +2,12 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/common_inertia.xacro" />
     <xacro:macro name="laser_xacro" params="xyz">
+
+        <!-- 雷达+支撑杆，都使用圆柱来实现 -->
+
+
+        <!-- 添加Gazebo标签，设置材质为黑色，这样在Gazebo中显示为黑色 -->
+        <!-- visual中的material只在Rviz中生效，Gazebo不识别 -->
         <gazebo reference="laser_cylinder_link">
             <material>Gazebo/Black</material>
         </gazebo>

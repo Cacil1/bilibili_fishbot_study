@@ -30,9 +30,10 @@ def generate_launch_description():
     # 2.调 xacro 命令把它展开成纯 URDF XML
     # 3.作为 robot_description 参数喂给 robot_state_publisher
     robot_description = ParameterValue(
-        launch_ros.substitutions.Command(
+        Command(
             ['xacro ', LaunchConfiguration('model')]),
         value_type=str)
+
 
     # TF发布节点
     # 作用：发布 /tf、/tf_static（TF变换），同时把 URDF 原文发到 /robot_description 话题

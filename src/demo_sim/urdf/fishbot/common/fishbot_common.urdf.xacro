@@ -12,14 +12,14 @@
     <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/sensor/imu_plugin.xacro" />
 
     <xacro:macro name="fishbot_common">
-        <xacro:base_xacro length="0.12" radius="0.1" />
-        <xacro:imu_xacro xyz="0 0 0.02" />
-        <xacro:laser_xacro xyz="0 0 0.10" />
-        <xacro:camera_xacro xyz="0.10 0 0.075" />
-        <xacro:wheel_xacro wheel_name="left" xyz="0 0.10 -0.06" />
-        <xacro:wheel_xacro wheel_name="right" xyz="0 -0.10 -0.06" />
-        <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />
-        <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />
+        <xacro:base_xacro length="0.12" radius="0.1" />    <!-- 底盘和base_footprint --> 
+        <xacro:imu_xacro xyz="0 0 0.02" />      <!-- 这里IMU显示在底盘内部，高于几何中心0.02 --> 
+        <xacro:laser_xacro xyz="0 0 0.10" />       <!-- 雷达+雷达支撑杆，位于底盘圆柱体的上方 --> 
+        <xacro:camera_xacro xyz="0.10 0 0.075" />   <!-- 相机+相机光学坐标系，位于底盘圆柱体的上方，稍微偏前 -->
+        <xacro:wheel_xacro wheel_name="left" xyz="0 0.10 -0.06" />      <!-- 左轮 -->
+        <xacro:wheel_xacro wheel_name="right" xyz="0 -0.10 -0.06" />    <!-- 右轮 -->
+        <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />    <!-- 前轮 -->
+        <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />   <!-- 后轮 -->
 
         <xacro:lidar_plugin />
         <xacro:depth_camera_plugin />

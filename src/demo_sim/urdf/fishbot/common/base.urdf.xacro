@@ -1,18 +1,17 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
    <xacro:include filename="$(find demo_sim)/urdf/fishbot/common/common_inertia.xacro" />
+
+    <!-- 参数为底盘的高度和半径，这里底盘使用圆柱体表示 -->
     <xacro:macro name="base_xacro" params="length radius">
-     <link name="base_footprint" />
+        <link name="base_footprint" />              <!-- 写一个空link作为整个机器人的根link，表示机器人在地面上的投影点 -->
 
-        <joint name="base_joint" type="fixed">
-            <parent link="base_footprint" />
-            <child link="base_link" />
-            <origin xyz="0.0 0.0 ${length/2.0+0.032-0.001}" rpy="0 0 0" />
-        </joint>
-
+        <!-- 圆柱底盘 -->
         <link name="base_link">
             <visual>
-                <origin xyz="0 0 0.0" rpy="0 0 0" />
+                <!-- 这里的origin表示圆柱体的中心点在base_link坐标系下的位置，rpy表示旋转角度 -->
+                <!-- 简单几何体的中心就在link原点，当然复杂零件可能不一样 -->
+                <origin xyz="0 0 0.0" rpy="0 0 0" />    
                 <geometry>
                     <cylinder length="${length}" radius="${radius}" />
                 </geometry>
@@ -25,12 +24,16 @@
                 <geometry>
                     <cylinder length="${length}" radius="${radius}" />
                 </geometry>
-                <material name="blue">
-                    <color rgba="0.1 0.1 1.0 0.5"/>
-                </material>
             </collision>
-            <xacro:cylinder_inertia m="1.0" r="${radius}" h="${length}"/>
+            <xacro:cylinder_inertia m="1.0" r="${radius}" h="${length}"/>  <!-- 添加惯性张量属性 -->
         </link>
+
+        <!-- 关节，固定关节 -->
+        <joint name="base_joint" type="fixed">
+            <parent link="base_footprint" />
+            <child link="base_link" />
+            <origin xyz="0.0 0.0 ${length/2.0+0.032-0.001}" rpy="0 0 0" />      <!-- 底盘沿着Z轴抬高 -->
+        </joint>
 
     </xacro:macro>
 
