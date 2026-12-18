@@ -47,7 +47,7 @@ def generate_launch_description():
         output='screen',
     )
 
-    world_file = os.path.join(pkg_share, 'config', 'myworld.world')
+    world_file = os.path.join(pkg_share, 'config', 'house.sdf')
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(

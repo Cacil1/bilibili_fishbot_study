@@ -57,7 +57,7 @@ def generate_launch_description():
 
     # Ignition Gazebo
     # gz_args 字符串就是 ign gazebo 后面的命令行参数
-    world_file = os.path.join(pkg_share, 'config', 'myworld.world') 
+    world_file = os.path.join(pkg_share, 'config', 'house.sdf') 
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
