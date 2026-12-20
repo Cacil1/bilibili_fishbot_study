@@ -1,0 +1,7 @@
+image: room.pgm
+mode: trinary   #三值解释模式：像素只被当作 占据 / 空闲 / 未知 三类，对应下方的，在free_thresh和occupied_thresh之间的就是未知
+resolution: 0.05    #每个像素代表0.05mx0.05m
+origin: [-5.39, -3.62, 0]     #基于map坐标系，左下角的像素坐标
+negate: 0     #不反转像素，标准约定下 黑=占据、白=空闲
+occupied_thresh: 0.65     #占用概率 > 0.65 的像素判为 占据
+free_thresh: 0.25   #占用概率 < 0.25 的像素判为 空闲
