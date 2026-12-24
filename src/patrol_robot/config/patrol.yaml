@@ -1,0 +1,8 @@
+patrol_node:
+  ros__parameters:
+    # 每个目标点由 [x, y, yaw] 三元组构成，按顺序循环
+    waypoints: [0.0, 0.0, 0.0,
+                2.0, 0.0, 1.57,
+                2.0, 2.0, 3.14,
+                0.0, 2.0, -1.57]
+    image_dir: "/tmp/patrol_images"
