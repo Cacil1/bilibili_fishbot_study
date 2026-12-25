@@ -42,7 +42,7 @@ def generate_launch_description():
         executable='patrol_node',
         name='patrol_node',
         parameters=[
-            os.path.join(pkg_robot, 'config', 'patrol.yaml'),
+            os.path.join(pkg_robot, 'config', 'patrol.yaml'),       # 导入patrol.yaml配置文件
             {'use_sim_time': True},
         ],
         output='screen'
