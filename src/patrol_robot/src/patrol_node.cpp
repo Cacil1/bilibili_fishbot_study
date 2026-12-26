@@ -109,8 +109,8 @@ namespace patrol_robot
         goal.pose = pose;
         goal.pose.header.stamp = this->now();
 
-        auto goal_future = nav_client_->async_send_goal(goal);
-        if (rclcpp::spin_until_future_complete(
+        auto goal_future = nav_client_->async_send_goal(goal);      // 异步发送
+        if (rclcpp::spin_until_future_complete(     // 驱动 executor 处理回调，直到 goal_future 变 ready后停止
                 this->get_node_base_interface(), goal_future) != rclcpp::FutureReturnCode::SUCCESS)
         {
             RCLCPP_ERROR(get_logger(), "发送导航目标失败");
@@ -124,8 +124,8 @@ namespace patrol_robot
             return false;
         }
 
-        auto result_future = nav_client_->async_get_result(goal_handle);
-        if (rclcpp::spin_until_future_complete(
+        auto result_future = nav_client_->async_get_result(goal_handle);    // 异步发送
+        if (rclcpp::spin_until_future_complete(     // 驱动 executor 处理回调，直到 result_future 变 ready后停止
                 this->get_node_base_interface(), result_future) != rclcpp::FutureReturnCode::SUCCESS)
         {
             RCLCPP_ERROR(get_logger(), "等待导航结果失败");
